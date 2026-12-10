@@ -34,7 +34,8 @@ REPOS=[("qgis-plugins-repo","QGIS პლაგინების რეპოზ
 ("postgis-docker-starter","PostGIS-ის სწრაფი სტარტი Docker-ით","Docker"),
 ("agrohub","GeoFruct — ქართველი ხილის მწარმოებლების კატალოგი","TypeScript"),
 ("gca-website","საქართველოს კარტოგრაფთა ასოციაციის ვებსაიტი","TypeScript")]
-cards="".join(f'<a class="card" href="https://github.com/GIS-GEORGIA/{n}"><span class="tag">{l}</span><h3>{n}</h3><p>{d}</p></a>' for n,d,l in REPOS)
+OWNER={"gca-website":"Georgian-Cartographers-Association"}  # repositories that moved to another organisation
+cards="".join(f'<a class="card" href="https://github.com/{OWNER.get(n,"GIS-GEORGIA")}/{n}"><span class="tag">{l}</span><h3>{n}</h3><p>{d}</p></a>' for n,d,l in REPOS)
 SOC=[("Facebook გვერდი","http://bit.ly/2HfKw7N"),("Facebook ჯგუფი","http://bit.ly/2W2rYjC"),("Messenger ჩატი","http://m.me/GISGeorgia"),("Instagram","https://www.instagram.com/gis_georgia/"),("X ჯგუფი","https://bit.ly/3l8gciU"),("Telegram არხი","http://bit.ly/2E4HeCu"),("Telegram ჩატი","https://t.me/GIS_GEO"),("LinkedIn გვერდი","https://bit.ly/3bffU2z"),("LinkedIn ჯგუფი","http://bit.ly/2vTdfZH"),("YouTube არხი","http://bit.ly/2PxEGFl"),("Overclockers ფორუმი","http://bit.ly/2JrkIFz"),("GitHub","https://github.com/GIS-GEORGIA")]
 soc="".join(f'<a class="card" href="{u}"><h3>{t} ↗</h3></a>' for t,u in SOC)
 
