@@ -1,0 +1,18 @@
+<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ქრომის დანამატები — GIS GEORGIA</title><meta name="description" content="GIS GEORGIA — Open Source GIS საზოგადოება საქართველოში">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>GIS GEORGIA</a>
+<button id="menu" aria-label="მენიუ">☰</button><nav id="nav"><a href="index.html">მთავარი</a><a href="support.html">მხარდაჭერა</a><a href="donations.html">დონაციები</a><div class="dd"><button type="button" aria-current=true aria-expanded="false">რესურსები ▾</button><div class="dd-menu"><a href="courses.html">კურსები</a><a href="students.html">სტუდენტებისთვის</a><a href="extensions.html" aria-current=page>ქრომის დანამატები</a><a href="files.html">ფაილები</a></div></div><a href="about.html">შესახებ</a><a href="join.html">შემოგვიერთდით</a><a href="contact.html">კონტაქტი</a><button id="theme" aria-label="თემა">◐</button></nav></div></header>
+<div class="wrap page"><span class="eyebrow">Chrome Web Store</span><h1>ქრომის დანამატები</h1>
+<p class="lead">სასარგებლო და სახალისო გაფართოებები GIS-ით დაინტერესებულებისთვის.</p></div>
+<section><div class="wrap"><div class="grid"><a class="card" href="https://chromewebstore.google.com/detail/worldview/aflbpeobpgdpibcfhkkjhaonbbpkmefg"><span class="tag">Esri</span><h3>Worldview ↗</h3><p>Esri UK Map Labs: ყოველ ახალ ჩანართზე Esri-ს ლამაზი რუკა.</p></a><a class="card" href="https://chromewebstore.google.com/detail/mapbox-sightseeing/eklgoebjcffjdgjondaoeldoelcnjkhk"><span class="tag">Mapbox</span><h3>Mapbox Sightseeing ↗</h3><p>ახალ ჩანართზე საინტერესო თანამგზავრული სურათი Mapbox Satellite-დან.</p></a><a class="card" href="https://chromewebstore.google.com/detail/qgisge-launcher-%E2%80%94-quick-l/jgkiimlahompefhiafnopccehdbmcego"><span class="tag">GIS GEORGIA</span><h3>QGIS.GE Launcher — Quick Links ↗</h3><p>qgis.ge-ის საიტებზე, GitHub ორგანიზაციებსა და რეპოებზე ერთი დაჭერით წვდომა. რედაქტირებადი სია, თრექინგის გარეშე.</p></a></div></div></section>
+<footer><div class="wrap"><span>© GIS GEORGIA · 2014–2026</span><span><a href="https://github.com/GIS-GEORGIA">GitHub</a> · <a href="https://t.me/GIS_GEO">Telegram</a> · <a href="mailto:kapan.gio777@gmail.com">kapan.gio777@gmail.com</a></span></div></footer>
+<script>
+const r=document.documentElement;try{const t=localStorage.getItem('t');if(t)r.dataset.theme=t}catch(e){}
+document.getElementById('theme').onclick=()=>{const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('t',r.dataset.theme)}catch(e){}};
+document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentNode,o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.onclick=()=>document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open'));
+document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='✓';setTimeout(()=>b.textContent=o,1200)});
+</script></body></html>

@@ -1,7 +1,7 @@
 import html
 # NAV: (href, label) or (group label, [(href, label), ...]) for a dropdown
 NAV=[("index.html","მთავარი"),("support.html","მხარდაჭერა"),("donations.html","დონაციები"),
-("რესურსები",[("courses.html","კურსები"),("students.html","სტუდენტებისთვის"),("files.html","ფაილები")]),
+("რესურსები",[("courses.html","კურსები"),("students.html","სტუდენტებისთვის"),("extensions.html","ქრომის დანამატები"),("files.html","ფაილები")]),
 ("about.html","შესახებ"),("join.html","შემოგვიერთდით"),("contact.html","კონტაქტი")]
 TOPO='<svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+"".join(f'<path d="M-50 {80+i*40} C 200 {20+i*45}, 380 {170+i*30}, 620 {90+i*38} S 1000 {10+i*40}, 1260 {110+i*34}"/>' for i in range(14))+'</svg>'
 def page(fn,title,body,desc=""):
@@ -152,3 +152,9 @@ stc="".join(f'<a class="card" href="{u}"><span class="tag">{t}</span><h3>{h} ↗
 page("students.html","სტუდენტებისთვის — GIS GEORGIA",f'''<div class="wrap page"><span class="eyebrow">სტუდენტებისთვის</span><h1>აქტივობები და შესაძლებლობები</h1>
 <p class="lead">აქტივობის სახით შეგიძლია აჩვენო შენი ნამუშევრები და საერთაშორისო ბაზარზე გაიტანო, მიიღო სტიპენდიები და პრიზები, უფასოდ მოიპოვო სხვადასხვა პროგრამა და გახდე სერტიფიცირებული.</p></div>
 <section><div class="wrap"><div class="grid">{stc}</div></div></section>''')
+
+EXT=json.load(open("data/extensions.json",encoding="utf-8"))
+exc="".join(f'<a class="card" href="{x["url"]}"><span class="tag">{x["tag"]}</span><h3>{x["title"]} ↗</h3><p>{x["text"]}</p></a>' for x in EXT)
+page("extensions.html","ქრომის დანამატები — GIS GEORGIA",f'''<div class="wrap page"><span class="eyebrow">Chrome Web Store</span><h1>ქრომის დანამატები</h1>
+<p class="lead">სასარგებლო და სახალისო გაფართოებები GIS-ით დაინტერესებულებისთვის.</p></div>
+<section><div class="wrap"><div class="grid">{exc}</div></div></section>''')
