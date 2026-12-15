@@ -6,3 +6,4 @@ Deploy: push to `main` in a GitHub repo, then Settings → Pages → Source: Git
 - Student items: add an object (`title`, `text`, `url`, `tag`) to `data/students.json`, run `python3 build.py`, push.
 - Menu: edit `NAV` at the top of `build.py` (a `("Label", [(href, label), ...])` entry is a dropdown).
 - Chrome extensions: add an object to `data/extensions.json` (same fields).
+- Donations page: add an object to `data/donations.json`.

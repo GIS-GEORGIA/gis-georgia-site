@@ -1,0 +1,5 @@
+[
+  {"title":"QGIS","text":"მსოფლიოში ყველაზე პოპულარული ღია GIS პროგრამა.","url":"https://qgis.org","tag":"ღია GIS"},
+  {"title":"Open Source Geospatial Foundation (OSGeo)","text":"არაკომერციული ფონდი, რომელიც ღია გეოსივრცული პროგრამული უზრუნველყოფის განვითარებას უჭერს მხარს.","url":"https://www.osgeo.org","tag":"ფონდი"},
+  {"title":"FiberQ","text":"QGIS პლაგინი ოპტიკური ქსელების დაგეგმვისა და მართვისთვის.","url":"https://www.fiberq.net/","tag":"QGIS პლაგინი"}
+]

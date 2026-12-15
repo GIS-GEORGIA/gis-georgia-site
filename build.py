@@ -1,3 +1,4 @@
+import json
 import html
 # NAV: (href, label) or (group label, [(href, label), ...]) for a dropdown
 NAV=[("index.html","მთავარი"),("support.html","მხარდაჭერა"),("donations.html","დონაციები"),
@@ -66,11 +67,11 @@ page("support.html","მხარდაჭერა — GIS GEORGIA",f'''<div cl
 {pay("თიბისი ბანკი","GE40TB7805436515100030")}
 {pay("საქართველოს ბანკი","GE12BG0000000345931015")}</div></div></section>''')
 
-page("donations.html","დონაციები — GIS GEORGIA",'''<div class="wrap page"><span class="eyebrow">დონაციები</span><h1>პროექტები, რომლებსაც ვუჭერთ მხარს</h1>
-<p class="lead">ღია პროგრამული უზრუნველყოფის ეკოსისტემა ცოცხლობს მხარდაჭერით. GIS GEORGIA მხარს უჭერს ღია GIS პროექტებს.</p></div>
-<section><div class="wrap"><div class="grid"><a class="card" href="https://qgis.org/funding/donate/"><span class="tag">ღია GIS</span><h3>QGIS ↗</h3><p>მსოფლიოში ყველაზე პოპულარული ღია GIS პროგრამა.</p></a>
-<a class="card" href="https://www.osgeo.org/about/sponsors/"><span class="tag">ფონდი</span><h3>OSGeo ↗</h3><p>Open Source Geospatial Foundation.</p></a></div>
-<p class="sub" style="margin-top:24px">აქ დაემატება დანარჩენი მხარდაჭერილი პროექტები.</p></div></section>''')
+DON=json.load(open("data/donations.json",encoding="utf-8"))
+donc="".join(f'<a class="card" href="{x["url"]}"><span class="tag">{x["tag"]}</span><h3>{x["title"]} ↗</h3><p>{x["text"]}</p></a>' for x in DON)
+page("donations.html","დონაციები — GIS GEORGIA",f'''<div class="wrap page"><span class="eyebrow">დონაციები</span><h1>პროექტები, რომლებსაც ვუჭერთ მხარს</h1>
+<p class="lead">ღია პროგრამული უზრუნველყოფის ეკოსისტემა ცოცხლობს მხარდაჭერით. GIS GEORGIA მხარს უჭერს ღია GIS პროექტებსა და ორგანიზაციებს, მათ შორის QGIS-ს, OSGeo-ს და FiberQ-ს.</p></div>
+<section><div class="wrap"><div class="grid">{donc}</div></div></section>''')
 
 TL=[("2014-10-01","Facebook ჯგუფი"),("2017-01-07","ვებსაიტი"),("2017-07-26","Facebook გვერდი"),("2018-10-27","ფორუმი"),("2019-02-10","LinkedIn ჯგუფი"),("2020-01-08","LinkedIn გვერდი"),("2020-08-04","Instagram"),("2021","Discord სერვერი"),("2022-05-13","X საზოგადოება"),("2022-05-23","SuperMap-თან თანამშრომლობა"),("2024-05-19","qgis.ge დომენი"),("2025-05-15","QGIS Plugins რეპოზიტორია და GitHub")]
 tl="".join(f"<li><time>{d}</time>{t}</li>" for d,t in TL)
@@ -146,7 +147,6 @@ page("files.html","ფაილები და რესურსები — 
 <section><div class="wrap"><h2>ვექტორი</h2><p class="sub">ინტერაქტიული რუკები, მონაცემთა წყაროები, ვებ-ხელსაწყოები</p><div class="grid">{lk(VEC)}</div></div></section>
 <section class="alt"><div class="wrap"><h2>პროგრამები და Python</h2><p class="sub">უფასო ხელსაწყოები და სასწავლო რესურსები</p><div class="grid">{lk(PRG)}</div></div></section>''')
 
-import json
 ST=json.load(open("data/students.json",encoding="utf-8"))
 stc="".join(f'<a class="card" href="{u}"><span class="tag">{t}</span><h3>{h} ↗</h3><p>{d}</p></a>' for h,d,u,t in ((x["title"],x["text"],x["url"],x["tag"]) for x in ST))
 page("students.html","სტუდენტებისთვის — GIS GEORGIA",f'''<div class="wrap page"><span class="eyebrow">სტუდენტებისთვის</span><h1>აქტივობები და შესაძლებლობები</h1>
