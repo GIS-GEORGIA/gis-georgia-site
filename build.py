@@ -1,8 +1,12 @@
 import html
-NAV=[("index.html","მთავარი"),("support.html","მხარდაჭერა"),("donations.html","დონაციები"),("courses.html","კურსები"),("students.html","სტუდენტებისთვის"),("files.html","ფაილები"),("about.html","შესახებ"),("join.html","შემოგვიერთდით"),("contact.html","კონტაქტი")]
+# NAV: (href, label) or (group label, [(href, label), ...]) for a dropdown
+NAV=[("index.html","მთავარი"),("support.html","მხარდაჭერა"),("donations.html","დონაციები"),
+("რესურსები",[("courses.html","კურსები"),("students.html","სტუდენტებისთვის"),("files.html","ფაილები")]),
+("about.html","შესახებ"),("join.html","შემოგვიერთდით"),("contact.html","კონტაქტი")]
 TOPO='<svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+"".join(f'<path d="M-50 {80+i*40} C 200 {20+i*45}, 380 {170+i*30}, 620 {90+i*38} S 1000 {10+i*40}, 1260 {110+i*34}"/>' for i in range(14))+'</svg>'
 def page(fn,title,body,desc=""):
-    nav="".join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{t}</a>' for h,t in NAV)
+    def item(h,t): return f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{t}</a>'
+    nav="".join(f'<div class="dd"><button type="button"{" aria-current=true" if any(h==fn for h,_ in t) else ""} aria-expanded="false">{h} ▾</button><div class="dd-menu">{"".join(item(*x) for x in t)}</div></div>' if isinstance(t,list) else item(h,t) for h,t in NAV)
     open(fn,"w").write(f'''<!doctype html><html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc or 'GIS GEORGIA — Open Source GIS საზოგადოება საქართველოში'}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap">
@@ -14,6 +18,8 @@ def page(fn,title,body,desc=""):
 <script>
 const r=document.documentElement;try{{const t=localStorage.getItem('t');if(t)r.dataset.theme=t}}catch(e){{}}
 document.getElementById('theme').onclick=()=>{{const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{{localStorage.setItem('t',r.dataset.theme)}}catch(e){{}}}};
+document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{{e.stopPropagation();const d=b.parentNode,o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
+document.onclick=()=>document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open'));
 document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{{navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='✓';setTimeout(()=>b.textContent=o,1200)}});
 </script></body></html>''')
@@ -140,14 +146,9 @@ page("files.html","ფაილები და რესურსები — 
 <section><div class="wrap"><h2>ვექტორი</h2><p class="sub">ინტერაქტიული რუკები, მონაცემთა წყაროები, ვებ-ხელსაწყოები</p><div class="grid">{lk(VEC)}</div></div></section>
 <section class="alt"><div class="wrap"><h2>პროგრამები და Python</h2><p class="sub">უფასო ხელსაწყოები და სასწავლო რესურსები</p><div class="grid">{lk(PRG)}</div></div></section>''')
 
-ST=[("QGIS User Conference 2025 — Call for papers","გაუზიარე QGIS საზოგადოებას შენი წარმატების ისტორია (case study).","https://talks.osgeo.org/qgis-uc2025/cfp","კონფერენცია"),
-("QGIS Case Studies","QGIS-ით შესრულებული პროექტების მაგალითები.","https://qgis.org/project/case-studies/","გამოფენა"),
-("QGIS Map Gallery","QGIS-ით შექმნილი რუკების გალერეა სწავლისა და შთაგონებისთვის.","https://hub.qgis.org/map-gallery/","გალერეა"),
-("Esri Map Book","Esri-ს რუკების წიგნი, სადაც შეგიძლია ნახო ან გამოაქვეყნო ნამუშევრები.","https://www.esri.com/en-us/esri-map-book/maps#/list","გალერეა"),
-("QGIS Certification","QGIS-ის ოფიციალური სერტიფიცირების პროგრამა, რომელიც საზოგადოებასაც უჭერს მხარს.","https://certification.qgis.org/en/","სერტიფიკატი"),
-("GIS Day — ArcGIS for Personal Use","GIS Day-ის ღონისძიების რეგისტრაციისას Esri მასპინძელს სამ ArcGIS for Personal Use გამოწერას გადასცემს.","https://www.gisday.com/en-us/register","პროგრამული უზრუნველყოფა"),
-("Blue Marble Academic Scholarship","Blue Marble Geographics-ის აკადემიური სტიპენდიის პროგრამა.","https://www.bluemarblegeo.com/academic-programs/academic-scholarship-program/","სტიპენდია")]
-stc="".join(f'<a class="card" href="{u}"><span class="tag">{t}</span><h3>{h} ↗</h3><p>{d}</p></a>' for h,d,u,t in ST)
+import json
+ST=json.load(open("data/students.json",encoding="utf-8"))
+stc="".join(f'<a class="card" href="{u}"><span class="tag">{t}</span><h3>{h} ↗</h3><p>{d}</p></a>' for h,d,u,t in ((x["title"],x["text"],x["url"],x["tag"]) for x in ST))
 page("students.html","სტუდენტებისთვის — GIS GEORGIA",f'''<div class="wrap page"><span class="eyebrow">სტუდენტებისთვის</span><h1>აქტივობები და შესაძლებლობები</h1>
 <p class="lead">აქტივობის სახით შეგიძლია აჩვენო შენი ნამუშევრები და საერთაშორისო ბაზარზე გაიტანო, მიიღო სტიპენდიები და პრიზები, უფასოდ მოიპოვო სხვადასხვა პროგრამა და გახდე სერტიფიცირებული.</p></div>
 <section><div class="wrap"><div class="grid">{stc}</div></div></section>''')

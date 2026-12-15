@@ -1,0 +1,44 @@
+[
+  {
+    "title": "QGIS User Conference 2025 — Call for papers",
+    "text": "გაუზიარე QGIS საზოგადოებას შენი წარმატების ისტორია (case study).",
+    "url": "https://talks.osgeo.org/qgis-uc2025/cfp",
+    "tag": "კონფერენცია"
+  },
+  {
+    "title": "QGIS Case Studies",
+    "text": "QGIS-ით შესრულებული პროექტების მაგალითები.",
+    "url": "https://qgis.org/project/case-studies/",
+    "tag": "გამოფენა"
+  },
+  {
+    "title": "QGIS Map Gallery",
+    "text": "QGIS-ით შექმნილი რუკების გალერეა სწავლისა და შთაგონებისთვის.",
+    "url": "https://hub.qgis.org/map-gallery/",
+    "tag": "გალერეა"
+  },
+  {
+    "title": "Esri Map Book",
+    "text": "Esri-ს რუკების წიგნი, სადაც შეგიძლია ნახო ან გამოაქვეყნო ნამუშევრები.",
+    "url": "https://www.esri.com/en-us/esri-map-book/maps#/list",
+    "tag": "გალერეა"
+  },
+  {
+    "title": "QGIS Certification",
+    "text": "QGIS-ის ოფიციალური სერტიფიცირების პროგრამა, რომელიც საზოგადოებასაც უჭერს მხარს.",
+    "url": "https://certification.qgis.org/en/",
+    "tag": "სერტიფიკატი"
+  },
+  {
+    "title": "GIS Day — ArcGIS for Personal Use",
+    "text": "GIS Day-ის ღონისძიების რეგისტრაციისას Esri მასპინძელს სამ ArcGIS for Personal Use გამოწერას გადასცემს.",
+    "url": "https://www.gisday.com/en-us/register",
+    "tag": "პროგრამული უზრუნველყოფა"
+  },
+  {
+    "title": "Blue Marble Academic Scholarship",
+    "text": "Blue Marble Geographics-ის აკადემიური სტიპენდიის პროგრამა.",
+    "url": "https://www.bluemarblegeo.com/academic-programs/academic-scholarship-program/",
+    "tag": "სტიპენდია"
+  }
+]

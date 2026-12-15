@@ -15,7 +15,12 @@ nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:6px 10px;
 nav a:hover,nav a[aria-current]{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 #menu,#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;width:38px;height:38px;cursor:pointer;font-size:16px}
 #menu{display:none}
-@media(max-width:980px){#menu{display:block;margin-left:auto}nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--line)}nav.open{display:flex}}
+.dd{position:relative}
+.dd>button{font:inherit;font-size:15px;color:var(--ink);background:none;border:0;padding:6px 10px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.dd>button:hover,.dd>button[aria-current]{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.dd-menu{display:none;position:absolute;top:100%;left:0;min-width:200px;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--shadow)}
+.dd:hover .dd-menu,.dd.open .dd-menu,.dd:focus-within .dd-menu{display:flex}
+@media(max-width:980px){#menu{display:block;margin-left:auto}nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:12px 16px;border-bottom:1px solid var(--line)}nav.open{display:flex}.dd>button{width:100%;text-align:left}.dd-menu{position:static;display:flex;border:0;box-shadow:none;background:none;padding:0 0 0 16px}}
 .hero{position:relative;overflow:hidden;padding:96px 0 80px}
 .hero svg.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.5;z-index:-1}
 .topo path{fill:none;stroke:var(--accent);stroke-opacity:.22;stroke-width:1.2}

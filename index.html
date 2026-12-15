@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>GIS GEORGIA</a>
-<button id="menu" aria-label="მენიუ">☰</button><nav id="nav"><a href="index.html" aria-current=page>მთავარი</a><a href="support.html">მხარდაჭერა</a><a href="donations.html">დონაციები</a><a href="courses.html">კურსები</a><a href="students.html">სტუდენტებისთვის</a><a href="files.html">ფაილები</a><a href="about.html">შესახებ</a><a href="join.html">შემოგვიერთდით</a><a href="contact.html">კონტაქტი</a><button id="theme" aria-label="თემა">◐</button></nav></div></header>
+<button id="menu" aria-label="მენიუ">☰</button><nav id="nav"><a href="index.html" aria-current=page>მთავარი</a><a href="support.html">მხარდაჭერა</a><a href="donations.html">დონაციები</a><div class="dd"><button type="button" aria-expanded="false">რესურსები ▾</button><div class="dd-menu"><a href="courses.html">კურსები</a><a href="students.html">სტუდენტებისთვის</a><a href="files.html">ფაილები</a></div></div><a href="about.html">შესახებ</a><a href="join.html">შემოგვიერთდით</a><a href="contact.html">კონტაქტი</a><button id="theme" aria-label="თემა">◐</button></nav></div></header>
 
 <div class="hero"><svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 80 C 200 20, 380 170, 620 90 S 1000 10, 1260 110"/><path d="M-50 120 C 200 65, 380 200, 620 128 S 1000 50, 1260 144"/><path d="M-50 160 C 200 110, 380 230, 620 166 S 1000 90, 1260 178"/><path d="M-50 200 C 200 155, 380 260, 620 204 S 1000 130, 1260 212"/><path d="M-50 240 C 200 200, 380 290, 620 242 S 1000 170, 1260 246"/><path d="M-50 280 C 200 245, 380 320, 620 280 S 1000 210, 1260 280"/><path d="M-50 320 C 200 290, 380 350, 620 318 S 1000 250, 1260 314"/><path d="M-50 360 C 200 335, 380 380, 620 356 S 1000 290, 1260 348"/><path d="M-50 400 C 200 380, 380 410, 620 394 S 1000 330, 1260 382"/><path d="M-50 440 C 200 425, 380 440, 620 432 S 1000 370, 1260 416"/><path d="M-50 480 C 200 470, 380 470, 620 470 S 1000 410, 1260 450"/><path d="M-50 520 C 200 515, 380 500, 620 508 S 1000 450, 1260 484"/><path d="M-50 560 C 200 560, 380 530, 620 546 S 1000 490, 1260 518"/><path d="M-50 600 C 200 605, 380 560, 620 584 S 1000 530, 1260 552"/></svg><div class="wrap"><span class="eyebrow">Open Source GIS საზოგადოება</span>
 <h1>რუკები, გეოდატა და ღია კოდი საქართველოსთვის</h1>
@@ -17,6 +17,8 @@
 <script>
 const r=document.documentElement;try{const t=localStorage.getItem('t');if(t)r.dataset.theme=t}catch(e){}
 document.getElementById('theme').onclick=()=>{const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark';try{localStorage.setItem('t',r.dataset.theme)}catch(e){}};
+document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentNode,o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+document.onclick=()=>document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open'));
 document.getElementById('menu').onclick=()=>document.getElementById('nav').classList.toggle('open');
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='✓';setTimeout(()=>b.textContent=o,1200)});
 </script></body></html>
