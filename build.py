@@ -1,5 +1,5 @@
 import html
-NAV=[("index.html","მთავარი"),("support.html","მხარდაჭერა"),("donations.html","დონაციები"),("courses.html","კურსები"),("files.html","ფაილები"),("about.html","შესახებ"),("join.html","შემოგვიერთდით"),("contact.html","კონტაქტი")]
+NAV=[("index.html","მთავარი"),("support.html","მხარდაჭერა"),("donations.html","დონაციები"),("courses.html","კურსები"),("students.html","სტუდენტებისთვის"),("files.html","ფაილები"),("about.html","შესახებ"),("join.html","შემოგვიერთდით"),("contact.html","კონტაქტი")]
 TOPO='<svg class="topo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+"".join(f'<path d="M-50 {80+i*40} C 200 {20+i*45}, 380 {170+i*30}, 620 {90+i*38} S 1000 {10+i*40}, 1260 {110+i*34}"/>' for i in range(14))+'</svg>'
 def page(fn,title,body,desc=""):
     nav="".join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{t}</a>' for h,t in NAV)
@@ -139,3 +139,15 @@ page("files.html","ფაილები და რესურსები — 
 <section class="alt"><div class="wrap"><h2>რასტრი</h2><p class="sub">სურათები, რელიეფი, დისტანციური ზონდირება</p><div class="grid">{lk(RAS)}</div></div></section>
 <section><div class="wrap"><h2>ვექტორი</h2><p class="sub">ინტერაქტიული რუკები, მონაცემთა წყაროები, ვებ-ხელსაწყოები</p><div class="grid">{lk(VEC)}</div></div></section>
 <section class="alt"><div class="wrap"><h2>პროგრამები და Python</h2><p class="sub">უფასო ხელსაწყოები და სასწავლო რესურსები</p><div class="grid">{lk(PRG)}</div></div></section>''')
+
+ST=[("QGIS User Conference 2025 — Call for papers","გაუზიარე QGIS საზოგადოებას შენი წარმატების ისტორია (case study).","https://talks.osgeo.org/qgis-uc2025/cfp","კონფერენცია"),
+("QGIS Case Studies","QGIS-ით შესრულებული პროექტების მაგალითები.","https://qgis.org/project/case-studies/","გამოფენა"),
+("QGIS Map Gallery","QGIS-ით შექმნილი რუკების გალერეა სწავლისა და შთაგონებისთვის.","https://hub.qgis.org/map-gallery/","გალერეა"),
+("Esri Map Book","Esri-ს რუკების წიგნი, სადაც შეგიძლია ნახო ან გამოაქვეყნო ნამუშევრები.","https://www.esri.com/en-us/esri-map-book/maps#/list","გალერეა"),
+("QGIS Certification","QGIS-ის ოფიციალური სერტიფიცირების პროგრამა, რომელიც საზოგადოებასაც უჭერს მხარს.","https://certification.qgis.org/en/","სერტიფიკატი"),
+("GIS Day — ArcGIS for Personal Use","GIS Day-ის ღონისძიების რეგისტრაციისას Esri მასპინძელს სამ ArcGIS for Personal Use გამოწერას გადასცემს.","https://www.gisday.com/en-us/register","პროგრამული უზრუნველყოფა"),
+("Blue Marble Academic Scholarship","Blue Marble Geographics-ის აკადემიური სტიპენდიის პროგრამა.","https://www.bluemarblegeo.com/academic-programs/academic-scholarship-program/","სტიპენდია")]
+stc="".join(f'<a class="card" href="{u}"><span class="tag">{t}</span><h3>{h} ↗</h3><p>{d}</p></a>' for h,d,u,t in ST)
+page("students.html","სტუდენტებისთვის — GIS GEORGIA",f'''<div class="wrap page"><span class="eyebrow">სტუდენტებისთვის</span><h1>აქტივობები და შესაძლებლობები</h1>
+<p class="lead">აქტივობის სახით შეგიძლია აჩვენო შენი ნამუშევრები და საერთაშორისო ბაზარზე გაიტანო, მიიღო სტიპენდიები და პრიზები, უფასოდ მოიპოვო სხვადასხვა პროგრამა და გახდე სერტიფიცირებული.</p></div>
+<section><div class="wrap"><div class="grid">{stc}</div></div></section>''')
